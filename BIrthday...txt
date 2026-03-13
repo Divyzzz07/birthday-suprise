@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+text-align:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+}
+
+.page{
+display:none;
+padding:50px;
+}
+
+.active{
+display:block;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#e63950;
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:60px;
+height:80px;
+border-radius:50%;
+background:red;
+animation:float 7s infinite;
+}
+
+.balloon:nth-child(1){left:10%;background:#ff4d6d;}
+.balloon:nth-child(2){left:30%;background:#ffd166;}
+.balloon:nth-child(3){left:50%;background:#06d6a0;}
+.balloon:nth-child(4){left:70%;background:#118ab2;}
+.balloon:nth-child(5){left:90%;background:#ef476f;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-110vh)}
+}
+
+/* rainbow */
+
+.rainbow{
+font-size:80px;
+animation:rainbowMove 4s infinite alternate;
+}
+
+@keyframes rainbowMove{
+from{transform:translateX(-30px)}
+to{transform:translateX(30px)}
+}
+
+/* flowers */
+
+.flower{
+font-size:40px;
+animation:spin 4s infinite linear;
+}
+
+@keyframes spin{
+from{transform:rotate(0)}
+to{transform:rotate(360deg)}
+}
+
+/* F1 car */
+
+.car{
+position:absolute;
+bottom:20px;
+font-size:40px;
+animation:drive 6s infinite linear;
+}
+
+@keyframes drive{
+from{left:-100px}
+to{left:110%}
+}
+
+img{
+width:250px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.letter{
+font-size:18px;
+max-width:700px;
+margin:auto;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- balloons -->
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<div class="car">🏎️</div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="p1">
+
+<h1>Click for your first surprise 🎁</h1>
+
+<button onclick="showBirthday()">Open</button>
+
+<div id="birthday" style="display:none">
+
+<h1>🎉 Happy Birthday Dukrin 🎂</h1>
+
+<div class="rainbow">🌈</div>
+<div class="flower">🌸 🌼 🌺</div>
+
+<br><br>
+
+<button onclick="next(2)">Next Surprise</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="p2">
+
+<h1>📩 A Letter For You</h1>
+
+<button onclick="openLetter()">Open Letter</button>
+
+<div class="letter" id="letter">
+
+<p>
+
+Happy Birthday Sonam! 🎉
+
+Even though our board exams are going on right now and I couldn’t make your birthday as special as I truly wanted to, I still wanted to write something from my heart for you. You are a very important part of my life, and our friendship means a lot to me.
+
+We first met in 8th grade, and since that day our journey of friendship started. At first we were just classmates, but slowly we became close friends who shared laughs, memories, and many moments together.
+
+Like every real friendship, there were some misunderstandings between us in the middle of our journey. But what makes our bond special is that we didn’t let those problems break our friendship. Instead, we talked, understood each other, and found solutions. That made our friendship even stronger than before.
+
+You have always been a kind, supportive, and wonderful friend. Your presence makes school days better and life more joyful. I truly feel lucky to have a friend like you who understands me.
+
+I hope this new year of your life brings you lots of happiness, success, good health, and beautiful memories.
+
+Once again, Happy Birthday Sonam! 🎂✨
+
+</p>
+
+<button onclick="next(3)">Next Surprise</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="p3">
+
+<h1>Do you want to see another surprise? 😏</h1>
+
+<button onclick="pig()">Yes</button>
+<button onclick="pig()">No</button>
+
+<br>
+
+<img id="pigimg" src="pig.jpg" style="display:none">
+
+<br>
+
+<button onclick="next(4)" id="next3" style="display:none">Next Surprise</button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="p4">
+
+<h1>😂 Just joking!</h1>
+
+<h2>This is our real picture ❤️</h2>
+
+<img src="sonam.png">
+
+<br><br>
+
+<button onclick="next(5)">Final Surprise</button>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="p5">
+
+<h1 style="font-size:60px">🎉 HAPPY BIRTHDAY SONAM 🎂</h1>
+
+<h2>Once Again 💖</h2>
+
+<div style="font-size:50px">🎈🎂🎁✨🎉</div>
+
+</div>
+
+<!-- music -->
+
+<audio autoplay loop>
+<source src="birthday.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById("p"+n).classList.add("active")
+}
+
+function showBirthday(){
+document.getElementById("birthday").style.display="block"
+}
+
+function openLetter(){
+document.getElementById("letter").style.display="block"
+}
+
+function pig(){
+document.getElementById("pigimg").style.display="block"
+document.getElementById("next3").style.display="inline-block"
+}
+
+</script>                                                                                                                                                                                       
+</body>
+</html>
